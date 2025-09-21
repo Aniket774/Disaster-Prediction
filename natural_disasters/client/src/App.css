@@ -1,0 +1,1065 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+html {
+  scroll-behavior: smooth;
+}
+
+#app {
+  font-family: "Poppins", sans-serif;
+  max-width: 1280px;
+  margin: auto;
+  margin-top: 2rem;
+  margin-bottom: 3rem;
+  min-height: 100vh;
+  padding: 0 1.25rem;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Theme-specific styles */
+#app.dark-theme {
+  background-color: #121212;
+  color: #ffffff;
+}
+
+#app.light-theme {
+  background-color: #fafafa;
+  color: #000000;
+}
+
+/* Header section with theme toggle */
+#app .header-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+#app .theme-toggle {
+  display: flex;
+  align-items: center;
+}
+
+#app .theme-toggle .MuiIconButton-root {
+  background-color: rgba(0, 0, 0, 0.04);
+  transition: all 0.3s ease;
+}
+
+#app.dark-theme .theme-toggle .MuiIconButton-root {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+#app.dark-theme .theme-toggle .MuiIconButton-root:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+#app .logo-container img {
+  width: 30%;
+  height: auto;
+}
+
+#app .logo-container {
+  flex: 1;
+}
+
+/* App title styling */
+#app .app-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin: 0;
+  margin-bottom: 0.5rem;
+  background: linear-gradient(135deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4);
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradientShift 6s ease infinite;
+}
+
+#app .app-subtitle {
+  font-size: 1rem;
+  margin: 0;
+  opacity: 0.8;
+  font-weight: 400;
+}
+
+#app.dark-theme .app-subtitle {
+  color: #cccccc;
+}
+
+#app.light-theme .app-subtitle {
+  color: #666666;
+}
+
+/* Gradient animation for title */
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Responsive title sizing */
+@media (max-width: 768px) {
+  #app .app-title {
+    font-size: 2rem;
+  }
+  
+  #app .app-subtitle {
+    font-size: 0.9rem;
+  }
+}
+
+#app h3 {
+  padding-top: 5rem;
+}
+
+#app .user-info {
+  padding: 2rem;
+  margin-top: 1rem;
+  margin-right: 7rem;
+  margin-left: 7rem;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+#app.dark-theme .user-info {
+  background-color: #1e1e1e;
+  border: 1px solid #333;
+}
+
+#app.light-theme .user-info {
+  background-color: #ffffff;
+  border: 1px solid #e0e0e0;
+}
+
+/* #app .table_btn {
+  position: absolute;
+  bottom: 4rem;
+  right: 2rem;
+} */
+
+#app .loader {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: rgba(0, 0, 0, 0.5);
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+#app .loader .loading-text {
+  color: white;
+  font-size: 1.75rem;
+  display: block;
+  margin-top: 0.75rem;
+  font-weight: bold;
+}
+
+#app .loader .MuiCircularProgress-root {
+  width: 85px !important;
+  height: 85px !important;
+  color: #b3e5fc;
+}
+
+/* Enhanced User Input */
+#app .enhanced-user-input {
+  padding: 24px;
+  margin: 24px 0;
+  border-radius: 16px !important;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+#app.dark-theme .enhanced-user-input {
+  background: linear-gradient(135deg, rgba(30, 30, 30, 0.9), rgba(30, 30, 30, 0.7));
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+#app.light-theme .enhanced-user-input {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.7));
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+/* Input Header */
+#app .input-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+#app .input-title {
+  font-weight: 600 !important;
+  color: inherit;
+}
+
+/* Main Input Layout */
+#app .input-main {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+/* Year Section */
+#app .year-section {
+  flex: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+#app .section-label {
+  font-weight: 600 !important;
+  margin-bottom: 8px !important;
+  color: inherit;
+}
+
+/* Quick Year Buttons */
+#app .quick-years {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+#app .quick-year-chip {
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+#app .quick-year-chip:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Year Slider */
+#app .year-slider-section {
+  background: rgba(0, 0, 0, 0.02);
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+#app.dark-theme .year-slider-section {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+#app .slider-label {
+  font-weight: 500 !important;
+  margin-bottom: 12px !important;
+  color: inherit;
+}
+
+#app .slider-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#app .year-slider {
+  margin: 8px 0 !important;
+}
+
+#app .slider-predict-btn {
+  align-self: flex-start;
+}
+
+/* Manual Input */
+#app .manual-input {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+#app .year-input-field {
+  min-width: 200px;
+}
+
+/* Disaster Section */
+#app .disaster-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+#app .disaster-select {
+  min-width: 200px;
+}
+
+#app .current-selection {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  background: rgba(0, 0, 0, 0.02);
+  border-radius: 8px;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+#app.dark-theme .current-selection {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+#app .selection-chip {
+  align-self: flex-start;
+}
+
+/* Action Section */
+#app .action-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8px;
+}
+
+#app .predict-button {
+  padding: 12px 32px !important;
+  font-size: 1.1rem !important;
+  font-weight: 600 !important;
+  border-radius: 12px !important;
+  background: linear-gradient(135deg, #1976d2, #42a5f5) !important;
+  box-shadow: 0 4px 16px rgba(25, 118, 210, 0.3) !important;
+  transition: all 0.3s ease !important;
+}
+
+#app .predict-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(25, 118, 210, 0.4) !important;
+}
+
+#app .predict-button:disabled {
+  background: #ccc !important;
+  transform: none;
+  box-shadow: none !important;
+}
+
+#app .navigation-buttons {
+  display: flex;
+  gap: 16px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  #app .input-main {
+    flex-direction: column;
+  }
+  
+  #app .action-section {
+    flex-direction: column;
+    gap: 16px;
+    align-items: stretch;
+  }
+  
+  #app .predict-button {
+    width: 100%;
+  }
+  
+  #app .navigation-buttons {
+    justify-content: center;
+  }
+}
+
+/* Map */
+#app .map {
+  margin: 2rem 0;
+  display: flex;
+  align-items: center;
+  padding-top: 2rem;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+#app.dark-theme .map {
+  background-color: #1e1e1e;
+}
+
+#app.light-theme .map {
+  background-color: #ffffff;
+}
+
+#app .hidden {
+  display: none;
+}
+
+#app .map svg {
+  margin: auto;
+}
+
+#app .map svg .scale-text {
+  font-size: 0.75rem;
+}
+
+#app .map svg .map-g {
+  transform: translateX(50px);
+}
+
+#app .map svg .country {
+  stroke: #bdbdbd;
+  stroke-width: 1px;
+}
+
+#app .map svg .country:hover {
+  fill: #b0bec5;
+  cursor: pointer;
+}
+
+#app .map svg .map-title {
+  font-weight: bold;
+}
+
+#app .map svg .map-subheader {
+  font-style: italic;
+  font-size: 0.75rem;
+}
+
+/* Bar Chart */
+#app .chart-container .tooltip {
+  padding: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+#app .chart-container {
+  margin-bottom: 2rem;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+#app.dark-theme .chart-container {
+  background-color: #1e1e1e;
+}
+
+#app.light-theme .chart-container {
+  background-color: #ffffff;
+}
+
+#app .chart-container svg .bar:hover {
+  opacity: 0.5;
+}
+
+/* Error View */
+#app .error-view {
+  height: 450px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 3rem;
+}
+
+#app .error-view .error_message {
+  width: 100%;
+}
+
+#app .error-view .error_message a {
+  text-decoration: none;
+  color: blue;
+}/* 
+Enhanced theme transitions */
+#app * {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Dark theme specific enhancements */
+#app.dark-theme .map svg .country {
+  stroke: #555;
+}
+
+#app.dark-theme .map svg .country:hover {
+  fill: #424242;
+}
+
+#app.dark-theme .disaster-list {
+  background-color: rgba(255, 255, 255, 0.05);
+  padding: 1rem;
+  border-radius: 8px;
+  margin: 1rem 0;
+}
+
+#app.light-theme .disaster-list {
+  background-color: rgba(0, 0, 0, 0.02);
+  padding: 1rem;
+  border-radius: 8px;
+  margin: 1rem 0;
+}
+
+/* Theme toggle button enhancement */
+#app .theme-toggle .MuiIconButton-root {
+  border-radius: 50%;
+  padding: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+#app.dark-theme .theme-toggle .MuiIconButton-root {
+  box-shadow: 0 2px 8px rgba(255, 255, 255, 0.1);
+}
+
+/* Loading spinner theme adaptation */
+#app.dark-theme .loader {
+  background: rgba(0, 0, 0, 0.8);
+}
+
+#app.light-theme .loader {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+/* Links in dark theme */
+#app.dark-theme a {
+  color: #90caf9;
+}
+
+#app.light-theme a {
+  color: #1976d2;
+}/* Fix te
+xt visibility in dark mode */
+#app.dark-theme .map svg text {
+  fill: #ffffff !important;
+}
+
+#app.light-theme .map svg text {
+  fill: #333333 !important;
+}
+
+/* Map title and subtitle visibility */
+#app.dark-theme .map svg .map-title {
+  fill: #ffffff;
+  font-weight: bold;
+}
+
+#app.light-theme .map svg .map-title {
+  fill: #333333;
+  font-weight: bold;
+}
+
+#app.dark-theme .map svg .map-subheader {
+  fill: #cccccc;
+  font-style: italic;
+}
+
+#app.light-theme .map svg .map-subheader {
+  fill: #666666;
+  font-style: italic;
+}
+
+/* Legend text visibility */
+#app.dark-theme .map svg .scale-text {
+  fill: #ffffff;
+}
+
+#app.light-theme .map svg .scale-text {
+  fill: #333333;
+}
+
+/* Bar chart text visibility */
+#app.dark-theme .chart-container svg text {
+  fill: #ffffff !important;
+}
+
+#app.light-theme .chart-container svg text {
+  fill: #333333 !important;
+}
+
+/* Ensure all SVG text elements are visible */
+#app.dark-theme svg text {
+  fill: #ffffff;
+}
+
+#app.light-theme svg text {
+  fill: #333333;
+}
+
+/* Fix any remaining black text issues */
+#app.dark-theme {
+  color: #ffffff;
+}
+
+#app.light-theme {
+  color: #333333;
+}
+
+/* Ensure links are visible in both themes */
+#app.dark-theme .user-info a {
+  color: #90caf9;
+}
+
+#app.light-theme .user-info a {
+  color: #1976d2;
+}
+
+/* Fix any hardcoded black colors */
+#app.dark-theme .disaster-list p {
+  color: #ffffff;
+}
+
+#app.light-theme .disaster-list p {
+  color: #333333;
+}/* S
+pecific fixes for BarChart text visibility */
+#app.dark-theme .chart-container svg .domain {
+  stroke: #ffffff;
+}
+
+#app.light-theme .chart-container svg .domain {
+  stroke: #333333;
+}
+
+#app.dark-theme .chart-container svg .tick line {
+  stroke: #ffffff;
+}
+
+#app.light-theme .chart-container svg .tick line {
+  stroke: #333333;
+}
+
+#app.dark-theme .chart-container svg .tick text {
+  fill: #ffffff;
+}
+
+#app.light-theme .chart-container svg .tick text {
+  fill: #333333;
+}
+
+/* Fix axis lines and ticks */
+#app.dark-theme svg .domain,
+#app.dark-theme svg .tick line {
+  stroke: #ffffff;
+}
+
+#app.light-theme svg .domain,
+#app.light-theme svg .tick line {
+  stroke: #333333;
+}
+
+#app.dark-theme svg .tick text {
+  fill: #ffffff;
+}
+
+#app.light-theme svg .tick text {
+  fill: #333333;
+}/* Com
+prehensive text visibility fixes */
+#app.dark-theme h1,
+#app.dark-theme h2,
+#app.dark-theme h3,
+#app.dark-theme h4,
+#app.dark-theme h5,
+#app.dark-theme h6,
+#app.dark-theme p,
+#app.dark-theme span,
+#app.dark-theme div {
+  color: #ffffff;
+}
+
+#app.light-theme h1,
+#app.light-theme h2,
+#app.light-theme h3,
+#app.light-theme h4,
+#app.light-theme h5,
+#app.light-theme h6,
+#app.light-theme p,
+#app.light-theme span,
+#app.light-theme div {
+  color: #333333;
+}
+
+/* Override any remaining black text */
+#app.dark-theme * {
+  color: inherit;
+}
+
+/* Ensure Material-UI components inherit theme colors */
+#app.dark-theme .MuiTypography-root {
+  color: #ffffff;
+}
+
+#app.light-theme .MuiTypography-root {
+  color: #333333;
+}
+
+/* Fix loading text visibility */
+#app.dark-theme .loading-text {
+  color: #ffffff !important;
+}
+
+#app.light-theme .loading-text {
+  color: #333333 !important;
+}
+
+/* Ensure welcome section text is visible */
+#app.dark-theme .user-info h2,
+#app.dark-theme .user-info p {
+  color: #ffffff;
+}
+
+#app.light-theme .user-info h2,
+#app.light-theme .user-info p {
+  color: #333333;
+}/* Das
+hboard Layout */
+#app .dashboard-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-top: 24px;
+}
+
+/* Control Panel */
+#app .control-panel {
+  border-radius: 16px !important;
+  overflow: visible;
+}
+
+#app .error-panel {
+  border-radius: 12px !important;
+  padding: 16px;
+}
+
+/* Main Dashboard Layout */
+#app .dashboard-main {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+  min-height: 80vh;
+}
+
+/* Left Column - Map and Statistics */
+#app .dashboard-left {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+#app .map-panel {
+  border-radius: 16px !important;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Right Column - Chart Only */
+#app .dashboard-right {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Panel Headers */
+#app .panel-header {
+  padding: 20px 24px 16px 24px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+#app.dark-theme .panel-header {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+#app .panel-title {
+  font-weight: 600 !important;
+  margin: 0 !important;
+  color: inherit;
+}
+
+#app .panel-subtitle {
+  margin: 4px 0 0 0 !important;
+  opacity: 0.7;
+  color: inherit;
+}
+
+#app .panel-content {
+  padding: 20px 24px;
+  flex: 1;
+}
+
+/* Statistics Panel */
+#app .stats-panel {
+  border-radius: 16px !important;
+  min-height: 200px;
+}
+
+#app .stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+#app .stat-item {
+  text-align: center;
+  padding: 16px;
+  background: rgba(25, 118, 210, 0.05);
+  border-radius: 12px;
+  border: 1px solid rgba(25, 118, 210, 0.1);
+}
+
+#app.dark-theme .stat-item {
+  background: rgba(144, 202, 249, 0.05);
+  border: 1px solid rgba(144, 202, 249, 0.1);
+}
+
+#app .stat-value {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #1976d2;
+  margin-bottom: 4px;
+}
+
+#app.dark-theme .stat-value {
+  color: #90caf9;
+}
+
+#app .stat-label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  opacity: 0.8;
+  color: inherit;
+}
+
+/* Top States Panel */
+#app .top-states-panel {
+  border-radius: 16px !important;
+  min-height: 300px;
+}
+
+#app .top-states-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#app .top-state-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: rgba(0, 0, 0, 0.02);
+  border-radius: 8px;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  transition: all 0.2s ease;
+}
+
+#app.dark-theme .top-state-item {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+#app .top-state-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+#app .state-rank {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #1976d2;
+  min-width: 32px;
+}
+
+#app.dark-theme .state-rank {
+  color: #90caf9;
+}
+
+#app .state-info {
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#app .state-name {
+  font-weight: 600;
+  color: inherit;
+}
+
+#app .state-risk {
+  font-weight: 700;
+  color: #f57c00;
+}
+
+#app.dark-theme .state-risk {
+  color: #ffb74d;
+}
+
+#app .risk-bar {
+  width: 60px;
+  height: 6px;
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+#app.dark-theme .risk-bar {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+#app .risk-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #4caf50, #ff9800, #f44336);
+  border-radius: 3px;
+  transition: width 0.3s ease;
+}
+
+/* Chart Panel */
+#app .chart-panel {
+  border-radius: 16px !important;
+  min-height: 400px;
+}
+
+#app .chart-panel .panel-content {
+  padding: 16px;
+}
+
+/* Welcome Panel */
+#app .welcome-panel {
+  border-radius: 16px !important;
+  margin: 24px 0;
+}
+
+#app .welcome-content {
+  padding: 48px;
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+#app .welcome-title {
+  margin-bottom: 24px !important;
+  color: inherit;
+  font-weight: 600 !important;
+}
+
+#app .welcome-description {
+  margin-bottom: 32px !important;
+  font-size: 1.1rem !important;
+  opacity: 0.8;
+  color: inherit;
+}
+
+#app .disaster-types {
+  margin: 32px 0;
+}
+
+#app .disaster-types-title {
+  margin-bottom: 16px !important;
+  color: inherit;
+  font-weight: 600 !important;
+}
+
+#app .disaster-chips {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+#app .disaster-chip {
+  font-weight: 500 !important;
+}
+
+#app .welcome-alert {
+  margin: 32px 0 !important;
+  text-align: left;
+}
+
+#app .data-source {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+#app.dark-theme .data-source {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  #app .dashboard-main {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
+  #app .dashboard-right {
+    order: -1;
+  }
+  
+  #app .stats-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  #app .dashboard-container {
+    gap: 16px;
+    margin-top: 16px;
+  }
+  
+  #app .panel-header,
+  #app .panel-content {
+    padding: 16px;
+  }
+  
+  #app .welcome-content {
+    padding: 32px 24px;
+  }
+  
+  #app .stats-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  
+  #app .stat-value {
+    font-size: 1.5rem;
+  }
+  
+  #app .disaster-chips {
+    gap: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  #app .stats-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  #app .top-state-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  
+  #app .state-info {
+    width: 100%;
+  }
+  
+  #app .risk-bar {
+    width: 100%;
+  }
+}/* Smooth
+ scrolling for navigation */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px; /* Account for any fixed headers */
+}
+
+/* Ensure panels are properly positioned for scrolling */
+#section-map,
+#section-bar {
+  scroll-margin-top: 20px;
+}
+
+/* Navigation button enhancements */
+#app .navigation-buttons .MuiButton-root {
+  transition: all 0.2s ease;
+}
+
+#app .navigation-buttons .MuiButton-root:hover {
+  background-color: rgba(25, 118, 210, 0.08);
+  transform: translateY(-1px);
+}
+
+#app.dark-theme .navigation-buttons .MuiButton-root:hover {
+  background-color: rgba(144, 202, 249, 0.08);
+}
